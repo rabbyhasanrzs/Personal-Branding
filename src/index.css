@@ -271,3 +271,118 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- 7. Animated background ---------------------------------------------- */
+
+/* Nvidia-inspired fixed background, recoloured to Lab Notebook tokens:
+   accent blue + research violet on Lab Black (dark) or Paper (light).
+   The layer is fixed behind the whole page at z-index -1, so it shows
+   behind every section while scrolling and never covers content or
+   intercepts clicks (pointer-events: none). DOM layers read the tokens
+   directly, so they follow the theme; the canvas reads --accent-text
+   at runtime in AnimatedBackground.jsx. Timings and behaviour are the
+   supplied animated-bg.html file's. */
+
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.animated-bg__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.animated-bg__aurora--accent {
+  width: 55vmax;
+  height: 55vmax;
+  left: -15vmax;
+  top: -20vmax;
+  background: radial-gradient(circle, var(--accent), transparent 65%);
+  animation: animated-bg-drift-a 22s ease-in-out infinite alternate;
+}
+
+.animated-bg__aurora--violet {
+  width: 45vmax;
+  height: 45vmax;
+  right: -15vmax;
+  bottom: -18vmax;
+  background: radial-gradient(circle, var(--accent-violet), transparent 65%);
+  animation: animated-bg-drift-b 26s ease-in-out infinite alternate;
+}
+
+.animated-bg__aurora--accent-soft {
+  width: 30vmax;
+  height: 30vmax;
+  left: 40%;
+  top: 30%;
+  background: radial-gradient(circle, var(--accent), transparent 65%);
+  opacity: 0.25;
+  animation: animated-bg-drift-c 30s ease-in-out infinite alternate;
+}
+
+@keyframes animated-bg-drift-a {
+  to {
+    transform: translate(18vmax, 14vmax) scale(1.2);
+  }
+}
+
+@keyframes animated-bg-drift-b {
+  to {
+    transform: translate(-20vmax, -12vmax) scale(1.15);
+  }
+}
+
+@keyframes animated-bg-drift-c {
+  to {
+    transform: translate(-14vmax, 10vmax) scale(0.8);
+  }
+}
+
+.animated-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--accent) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--accent) 12%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: animated-bg-grid 12s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 75%);
+}
+
+@keyframes animated-bg-grid {
+  to {
+    background-position: 56px 56px;
+  }
+}
+
+.animated-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.animated-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    color-mix(in oklab, var(--bg) 75%, transparent) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg__aurora,
+  .animated-bg__grid {
+    animation: none;
+  }
+}

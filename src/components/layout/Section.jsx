@@ -4,8 +4,9 @@ import { Container } from './Container'
 const TONES = {
   base: '',
   // Banding with a tonal surface + hairlines separates sections without
-  // wrapping everything in cards.
-  surface: 'bg-surface border-y border-line',
+  // wrapping everything in cards. The surface stays translucent (80%) so
+  // the fixed animated background shows through every section.
+  surface: 'bg-surface/80 border-y border-line',
 }
 
 /**
