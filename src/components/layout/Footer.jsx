@@ -27,7 +27,7 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="border-t border-line py-12">
+    <footer className="border-t border-line bg-background py-12">
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
