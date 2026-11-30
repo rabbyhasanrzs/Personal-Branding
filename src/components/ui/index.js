@@ -1,3 +1,4 @@
+export { AnimatedBackground } from './AnimatedBackground'
 export { Button } from './Button'
 export { Eyebrow } from './Eyebrow'
 export { SectionHeader } from './SectionHeader'
